@@ -725,6 +725,7 @@
         <button class="cb" onclick="adj('c',1)" aria-label="One child more">&#43;</button>
       </div>
     </div>
+    <p class="fhint" id="paxHint" aria-live="polite"></p>
 <!-- Package selector for whale watching -->
     <div class="pkg-wrap hidden" id="pkgWrap">
       <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--bdr)">
@@ -1057,7 +1058,7 @@ var P = {
   saojorge:   {id:'saojorge',   name:'São Jorge Explorer — Sightseeing & Snorkeling', instant:true, ap:199, cp:0, flat:true, multi:false, seas:false, peak:[], dive:false, hasChild:false, seasonStart:[6,1], seasonEnd:[9,30], seasonLabel:'Jun 1 — Sep 30', minStay:4 },
   sharkwatch: {id:'sharkwatch', name:'Shark Watching — No Diving Required',  instant:true,  ap:399,  cp:0,  flat:true,  multi:false, seas:false, peak:[], dive:false, hasChild:false, seasonStart:[6,1],  seasonEnd:[9,30],  seasonLabel:'Jun 1 — Sep 30', minStay:4 },
   ilheus:     {id:'ilheus',     name:'Ilhéus Snorkeling Excursion',          instant:true,  ap:79,   cp:0,  flat:true,  multi:false, seas:false, peak:[], dive:false, hasChild:false, seasonStart:[6,1],  seasonEnd:[9,30],  seasonLabel:'Jun 1 — Sep 30', minStay:4 },
-  hhsnorkel:  {id:'hhsnorkel',  name:'Snorkel with Hammerhead Sharks',       instant:true,  ap:250,  cp:0,  flat:true,  multi:false, seas:false, peak:[], dive:false, hasChild:false, seasonStart:[6,1],  seasonEnd:[9,30],  seasonLabel:'Jun 1 — Sep 30', minStay:4 },
+  hhsnorkel:  {id:'hhsnorkel',  name:'Snorkel with Hammerhead Sharks',       instant:true,  ap:250,  cp:0,  flat:true,  multi:false, seas:false, peak:[], dive:false, hasChild:false, seasonStart:[6,1],  seasonEnd:[9,30],  seasonLabel:'Jun 1 — Sep 30', minStay:4, maxPax:8 },
   snorkel:    {id:'snorkel',    name:'Snorkelling — Princess Alice',         instant:true,  ap:270,  cp:0,  flat:true,  multi:false, seas:false, peak:[], dive:false, hasChild:false, seasonStart:[6,10], seasonEnd:[9,30],  seasonLabel:'Jun 10 — Sep 30', minStay:4 },
   snorkel3:   {id:'snorkel3',   name:'Snorkeling Adventure — 3 Days Around Pico', instant:true, ap:449, cp:0, flat:true, multi:false, seas:false, peak:[], dive:false, hasChild:false, seasonStart:[6,10], seasonEnd:[9,30], seasonLabel:'Jun 10 — Sep 30', minStay:5 },
   pab:        {id:'pab',        name:'Princess Alice Bank Diving',           instant:true,  ap:499,  cp:0,  flat:true,  multi:false, seas:false, peak:[], dive:true,  hasChild:false, seasonStart:[6,15], seasonEnd:[10,5],  seasonLabel:'Jun 15 — Oct 5', minStay:4 },
@@ -1855,6 +1856,7 @@ function setupGroup() {
   // Reset counters
   S.adults = 1; S.children = 0;
   document.getElementById('aval').textContent = '1';
+  if (document.getElementById('paxHint')) document.getElementById('paxHint').textContent = '';
   document.getElementById('cval').textContent = '0';
   document.getElementById('adn').disabled = true;
   document.getElementById('cdn').disabled = true;
@@ -1900,6 +1902,12 @@ function onAcc() {
 }
 
 function adj(t, d) {
+  var pp = P[S.pid], hint = document.getElementById('paxHint');
+  if (hint) hint.textContent = '';
+  if (pp && pp.maxPax && d > 0 && (S.adults + S.children) >= pp.maxPax) {
+    if (hint) hint.textContent = 'This trip takes at most ' + pp.maxPax + ' guests. For a larger group, please contact us on WhatsApp.';
+    return;
+  }
   if (t==='a') {
     S.adults = Math.max(1, S.adults+d);
     document.getElementById('aval').textContent = S.adults;
