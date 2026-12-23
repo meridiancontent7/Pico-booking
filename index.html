@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://js.stripe.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://n8n.srv1432046.hstgr.cloud https://fnzgpdhhybpkhfyanqtj.supabase.co https:; frame-src https://js.stripe.com https://www.googletagmanager.com https://td.doubleclick.net https://*.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Book Your Adventure — Pico Island Adventures</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <!-- Fonts are self-hosted (assets/fonts): no visitor data goes to Google Fonts -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <style>
     :root {
       --navy:    #0a1628;
@@ -47,7 +49,7 @@
     .pstep{display:flex;flex-direction:column;align-items:center;gap:6px}
     .pdot{width:27px;height:27px;border-radius:50%;border:2px solid rgba(255,255,255,0.14);background:transparent;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--muted);transition:all 0.3s ease}
     .pdot.act{border-color:var(--tb);background:var(--tb);color:var(--navy);box-shadow:0 0 14px rgba(6,182,212,0.4)}
-    .pdot.dn{border-color:var(--teal);background:var(--teal);color:#fff}
+    .pdot.dn{border-color:var(--teal);background:var(--teal);color:var(--navy)}
     .plbl{font-size:10px;letter-spacing:0.04em;color:var(--muted);white-space:nowrap}
     .pstep.act .plbl{color:var(--tb)}
     .pline{width:32px;height:2px;background:rgba(255,255,255,0.09);margin-top:12px;flex-shrink:0;transition:background 0.3s}
@@ -274,11 +276,29 @@
     .tbtn.sel .ttime{color:var(--tb)}
     .tbtn .tdesc{font-size:10px;display:block;margin-top:2px}
     @media(max-width:480px){.htitle{font-size:24px}.sh{font-size:26px}.pline{width:18px}.pdot{width:23px;height:23px;font-size:10px}}
+    /* Accessibility: a clearly visible keyboard focus ring everywhere */
+    :focus-visible{outline:2px solid #fbbf24 !important;outline-offset:2px}
+    .di:focus-visible,.fi:focus-visible,.fsel:focus-visible,.op-input:focus-visible,#faqInput:focus-visible{outline:2px solid #fbbf24 !important;outline-offset:1px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    /* Privacy note under forms */
+    .pnote{font-size:12px;line-height:1.6;color:var(--muted);font-weight:300;margin:4px 0 18px}
+    .pnote a,.sitefoot a,.ck-box a{color:var(--tb)}
+    /* Footer */
+    .sitefoot{max-width:640px;margin:36px auto 0;padding:20px 16px 90px;border-top:1px solid var(--bdr);text-align:center;font-size:12px;color:var(--muted);line-height:1.9}
+    .sitefoot button{background:none;border:0;padding:0;color:var(--tb);font:inherit;cursor:pointer;text-decoration:underline}
+    /* Cookie banner */
+    .ck{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:none;padding:12px}
+    .ck.on{display:block}
+    .ck-box{max-width:640px;margin:0 auto;background:#0f2238;border:1px solid var(--bdr);border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,0.45);color:var(--cream);font-size:13px;line-height:1.6}
+    .ck-box h2{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;margin:0 0 6px}
+    .ck-btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .ck-btns button{flex:1;min-width:120px;min-height:44px;border-radius:9px;font:500 14px 'DM Sans',sans-serif;cursor:pointer;border:1px solid var(--tb);background:transparent;color:var(--cream)}
+    .ck-btns button.ck-yes{background:var(--tb);color:var(--navy)}
   </style>
-  <!-- Calendar -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/dark.css">
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <!-- Calendar (self-hosted copy of flatpickr 4.6.13) -->
+  <link rel="stylesheet" href="assets/flatpickr/flatpickr.min.css">
+  <link rel="stylesheet" href="assets/flatpickr/dark.css">
+  <script src="assets/flatpickr/flatpickr.min.js"></script>
   <style>
     /* Calendar (flatpickr) — matches the page palette; unavailable dates are greyed out */
     body .flatpickr-calendar{font-family:'DM Sans',sans-serif;background:var(--nmid);border:1px solid var(--bdr);box-shadow:0 12px 32px rgba(0,0,0,0.45)}
@@ -294,16 +314,25 @@
     .flatpickr-months .flatpickr-prev-month.flatpickr-disabled,.flatpickr-months .flatpickr-next-month.flatpickr-disabled{display:none}
     .di.flatpickr-input[readonly]{cursor:pointer}
   </style>
-  <!-- Stripe.js -->
-  <script src="https://js.stripe.com/v3/"></script>
-
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18005589993"></script>
+  <!-- Google tag: loaded ONLY after the visitor accepts cookies (see the cookie banner).
+       Until then events wait in dataLayer and nothing is sent to Google. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
   gtag('js', new Date());
   gtag('config', 'AW-18005589993');
+  var PIA_CONSENT_KEY = 'pia_cookie_consent_v1';
+  function piaGetConsent() { try { return JSON.parse(localStorage.getItem(PIA_CONSENT_KEY) || 'null'); } catch (e) { return null; } }
+  function piaLoadGtag() {
+    if (window.__piaGtagLoaded) return;
+    window.__piaGtagLoaded = true;
+    gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'granted' });
+    var sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18005589993';
+    document.head.appendChild(sc);
+  }
+  (function () { var c = piaGetConsent(); if (c && c.ads === true) piaLoadGtag(); })();
 
   const params = new URLSearchParams(window.location.search);
   if (params.get('status') === 'success') {
@@ -334,10 +363,6 @@
   <div style="font-size:12px;color:var(--muted);font-weight:300" id="sGrp"></div>
 </div>
 
-<!-- ADMIN LINK -->
-<div style="text-align:right;padding:8px 16px;background:rgba(0,0,0,0.15);border-bottom:1px solid var(--bdr)">
-  <a href="pia-admin.html" style="font-size:11px;font-weight:400;color:var(--muted);text-decoration:none;letter-spacing:0.08em;transition:color 0.18s" onmouseover="this.style.color='var(--tb)'" onmouseout="this.style.color='var(--muted)'">&#x2699;&#xFE0F; Admin</a>
-</div>
 
 <!-- OPERATOR BANNER -->
 <div class="op-banner" id="opBanner">
@@ -349,7 +374,7 @@
       <button class="op-clear" onclick="clearOperator()">Remove</button>
     </div>
     <div id="opInputWrap" style="display:flex;align-items:center;gap:8px">
-      <input type="text" class="op-input" id="opCode" placeholder="ACCESS CODE" maxlength="20">
+      <input type="text" class="op-input" id="opCode" placeholder="ACCESS CODE" maxlength="20" aria-label="Trade access code" autocomplete="off">
       <button class="op-btn" onclick="verifyOperator()">Apply</button>
     </div>
     <span class="op-status" id="opStatus"></span>
@@ -682,9 +707,9 @@
         <div class="gp" id="adultTag"></div>
       </div>
       <div class="ctr">
-        <button class="cb" id="adn" onclick="adj('a',-1)" disabled>&#8722;</button>
+        <button class="cb" id="adn" onclick="adj('a',-1)" disabled aria-label="One adult fewer">&#8722;</button>
         <span class="cv" id="aval">1</span>
-        <button class="cb" onclick="adj('a',1)">&#43;</button>
+        <button class="cb" onclick="adj('a',1)" aria-label="One adult more">&#43;</button>
       </div>
     </div>
 
@@ -695,9 +720,9 @@
         <div class="gp" id="childTag"></div>
       </div>
       <div class="ctr">
-        <button class="cb" id="cdn" onclick="adj('c',-1)" disabled>&#8722;</button>
+        <button class="cb" id="cdn" onclick="adj('c',-1)" disabled aria-label="One child fewer">&#8722;</button>
         <span class="cv" id="cval">0</span>
-        <button class="cb" onclick="adj('c',1)">&#43;</button>
+        <button class="cb" onclick="adj('c',1)" aria-label="One child more">&#43;</button>
       </div>
     </div>
 <!-- Package selector for whale watching -->
@@ -781,24 +806,25 @@
 
     <div class="field">
       <label class="flbl" for="gn">Full Name</label>
-      <input type="text" class="fi" id="gn" placeholder="As on your passport">
+      <input type="text" class="fi" id="gn" placeholder="As on your passport" autocomplete="name">
       <p class="ferr" id="eName">Please enter your full name.</p>
     </div>
     <div class="field">
       <label class="flbl" for="ge">Email Address</label>
-      <input type="email" class="fi" id="ge" placeholder="your@email.com">
+      <input type="email" class="fi" id="ge" placeholder="your@email.com" autocomplete="email">
       <p class="ferr" id="eEmail">Please enter a valid email address.</p>
     </div>
    <div class="field">
       <label class="flbl" for="gw">WhatsApp Number</label>
-      <input type="tel" class="fi" id="gw" placeholder="+351 912 345 678">
+      <input type="tel" class="fi" id="gw" placeholder="+351 912 345 678" autocomplete="tel">
       <p class="fhint">Include country code.</p>
       <p class="ferr" id="eWa">Please enter your WhatsApp number with country code.</p>
     </div>
 
     <div class="field">
       <label class="flbl" for="gaddr">Home Address</label>
-      <input type="text" class="fi" id="gaddr" placeholder="Street, City, Country">
+      <input type="text" class="fi" id="gaddr" placeholder="Street, City, Country" autocomplete="street-address">
+      <p class="fhint">Needed for your invoice.</p>
       <p class="ferr" id="eAddr">Please enter your home address.</p>
     </div>
 
@@ -813,6 +839,8 @@
       <label class="flbl" for="gnotes">Any questions or special requests?</label>
       <textarea class="fi" id="gnotes" placeholder="e.g. certification level, group details, specific interests..."></textarea>
     </div>
+
+    <p class="pnote">We use these details only to arrange your booking and to contact you about it (confirmation, payment and trip updates by email and WhatsApp). Payment is handled by Stripe. <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a></p>
 
     <div class="bst">
       <button class="bn" onclick="val5()">Review &rarr;</button>
@@ -875,6 +903,8 @@
         <p>Guests participate in all activities at their own risk. Pico Island Adventures maintains full maritime liability insurance as required by Portuguese law. Personal belongings are the sole responsibility of the guest.</p>
         <h4>9. Governing Law</h4>
         <p>These terms are governed by Portuguese law. Any disputes shall be subject to the jurisdiction of the courts of the Azores, Portugal.</p>
+        <h4>10. Your Personal Data</h4>
+        <p>We process your personal data to arrange and carry out your booking, as described in our <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--tb)">Privacy Notice</a>.</p>
       </div>
       <label class="tcrow">
         <input type="checkbox" id="tcBox" onchange="onTc()">
@@ -1094,7 +1124,7 @@ var ACC_SLUGS = {
   sauerland: { double:'dz', single:'ez' }
 };
 var PRESET_ACC = '';
-var TERMS_VERSION = 'PIA-TC-2027-13';
+var TERMS_VERSION = 'PIA-TC-2027-14';
 // Payment processing fee (Frank, 4 Nov 2026): 4% on top of the product price, shown as its own line.
 var FEE_PCT = 0.04;
 function feeOf(amount) { return Math.round((parseFloat(amount) || 0) * FEE_PCT * 100) / 100; }
@@ -1143,6 +1173,12 @@ function renderPayTotals() {
   document.getElementById('rtotSub').textContent = isDep
     ? '20% deposit. Balance of ' + eur(pl.balance) + ' due ' + fmtDate(pl.dueDate) + '. We will email you a secure payment link that day.'
     : 'Paid in full. Secure payment via Stripe.';
+}
+// Escape text before it goes into innerHTML (stops code injection through links, form fields or database values)
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
 }
 function payNote(plan, fee) {
   var feeTxt = fee ? 'Includes a 4% payment processing fee of \u20ac' + fee.toFixed(2) + '.' : '';
@@ -1263,9 +1299,18 @@ async function verifyOperator() {
   try {
     var SB_URL = 'https://fnzgpdhhybpkhfyanqtj.supabase.co';
     var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZuemdwZGhoeWJwa2hmeWFucXRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyODI1ODYsImV4cCI6MjA4ODg1ODU4Nn0._2ouYZglVPMDGbNNCftcMuebQ9-WqEUlnZ9a9YTNDyo';
-    var r = await fetch(SB_URL + '/rest/v1/pia_operators?access_code=eq.' + code + '&is_active=eq.true&select=operator_name,access_code,discount_pct,email', {
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+    code = code.replace(/[^A-Z0-9-]/g, '');
+    var r = await fetch(SB_URL + '/rest/v1/rpc/verify_operator_code', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_code: code })
     });
+    if (r.status === 404) {
+      // database function not installed yet: old lookup
+      r = await fetch(SB_URL + '/rest/v1/pia_operators?access_code=eq.' + encodeURIComponent(code) + '&is_active=eq.true&select=operator_name,access_code,discount_pct,email', {
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+      });
+    }
     var data = await r.json();
     if (data && data.length > 0) {
       var op = data[0];
@@ -1591,6 +1636,8 @@ function setupPickers(p) {
     }
     FP[id] = window.flatpickr(el, cfg);
     if (FP[id].altInput) {
+      var lblEl = document.querySelector('label[for="' + id + '"]');
+      FP[id].altInput.setAttribute('aria-label', lblEl ? lblEl.textContent.trim() : 'Date');
       FP[id].altInput.style.cssText = el.style.cssText;
       FP[id].altInput.placeholder = keep ? '' : 'Select a date';
       if (keep) FP[id].altInput.style.cursor = 'default';
@@ -1828,14 +1875,14 @@ function buildParticipantFields() {
   var html = '';
   for (var a = 1; a <= adults; a++) {
     html += '<div style="margin-bottom:10px">';
-    html += '<label class="flbl" style="font-size:12px;margin-bottom:4px">Adult ' + a + '</label>';
-    html += '<input type="text" class="fi" placeholder="Full name" data-participant="adult-' + a + '">';
+    html += '<label class="flbl" for="pa-' + a + '" style="font-size:12px;margin-bottom:4px">Adult ' + a + '</label>';
+    html += '<input type="text" class="fi" id="pa-' + a + '" placeholder="Full name" data-participant="adult-' + a + '">';
     html += '</div>';
   }
   for (var c = 1; c <= children; c++) {
     html += '<div style="margin-bottom:10px">';
-    html += '<label class="flbl" style="font-size:12px;margin-bottom:4px">Child ' + c + '</label>';
-    html += '<input type="text" class="fi" placeholder="Full name" data-participant="child-' + c + '">';
+    html += '<label class="flbl" for="pc-' + c + '" style="font-size:12px;margin-bottom:4px">Child ' + c + '</label>';
+    html += '<input type="text" class="fi" id="pc-' + c + '" placeholder="Full name" data-participant="child-' + c + '">';
     html += '</div>';
   }
   container.innerHTML = html;
@@ -2106,12 +2153,12 @@ function fillReview() {
 
   // Guest card
   var h3 = '<div class="rlbl">Your Details</div>';
-  h3 += '<div class="rr"><span class="rk">Name</span><span class="rv">' + S.name + '</span></div>';
-  h3 += '<div class="rr"><span class="rk">Email</span><span class="rv">' + S.email + '</span></div>';
-  h3 += '<div class="rr"><span class="rk">WhatsApp</span><span class="rv">' + S.wa + '</span></div>';   
-  h3 += '<div class="rr"><span class="rk">Home Address</span><span class="rv">' + S.address + '</span></div>';   
-  if (S.participantNames) h3 += '<div class="rr"><span class="rk">Participants</span><span class="rv">' + S.participantNames + '</span></div>';
-  if (S.notes) h3 += '<div class="rr"><span class="rk">Notes</span><span class="rv">' + S.notes + '</span></div>';
+  h3 += '<div class="rr"><span class="rk">Name</span><span class="rv">' + esc(S.name) + '</span></div>';
+  h3 += '<div class="rr"><span class="rk">Email</span><span class="rv">' + esc(S.email) + '</span></div>';
+  h3 += '<div class="rr"><span class="rk">WhatsApp</span><span class="rv">' + esc(S.wa) + '</span></div>';
+  h3 += '<div class="rr"><span class="rk">Home Address</span><span class="rv">' + esc(S.address) + '</span></div>';
+  if (S.participantNames) h3 += '<div class="rr"><span class="rk">Participants</span><span class="rv">' + esc(S.participantNames) + '</span></div>';
+  if (S.notes) h3 += '<div class="rr"><span class="rk">Notes</span><span class="rv">' + esc(S.notes) + '</span></div>';
   document.getElementById('rGst').innerHTML = h3;
 
   // Show right total/summary
@@ -2151,7 +2198,7 @@ function fillReview() {
   document.getElementById('flowBadge5').innerHTML = flowBadge(p.instant?'instant':'enquiry');
   var ds5 = document.getElementById('detailSub');
   if (OP.active) {
-    ds5.innerHTML = 'Booking on behalf of a client as <strong style="color:var(--cream)">' + OP.name + '</strong>. Enter your client details below. Your operator email has been pre-filled.';
+    ds5.innerHTML = 'Booking on behalf of a client as <strong style="color:var(--cream)">' + esc(OP.name) + '</strong>. Enter your client details below. Your operator email has been pre-filled.';
     // Pre-fill operator email if field is empty
     var geField = document.getElementById('ge');
     if (!geField.value) geField.value = OP.email;
@@ -2163,8 +2210,18 @@ function fillReview() {
 }
 
 /* ── WEATHER / CANCELLATION CLAUSE POP-UP ─────────────────── */
-function openClause() { document.getElementById('clauseOv').classList.add('on'); }
-function closeClause() { document.getElementById('clauseOv').classList.remove('on'); }
+var CLAUSE_RETURN = null;
+function openClause() {
+  CLAUSE_RETURN = document.activeElement;
+  document.getElementById('clauseOv').classList.add('on');
+  var x = document.querySelector('#clauseOv .cl-x'); if (x) x.focus();
+}
+function closeClause() {
+  var ov = document.getElementById('clauseOv');
+  if (!ov.classList.contains('on')) return;
+  ov.classList.remove('on');
+  if (CLAUSE_RETURN && CLAUSE_RETURN.focus) CLAUSE_RETURN.focus();
+}
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeClause(); });
 
 /* ── T&C ──────────────────────────────────────────────────── */
@@ -2232,8 +2289,10 @@ ga_client_id:getGA4ClientId(),
     if (d.checkoutUrl) {
       window.location.href = d.checkoutUrl;
     } else if (d.sessionId) {
-      var stripe = Stripe(STRIPE_PK);
-      stripe.redirectToCheckout({ sessionId: d.sessionId });
+      var sj = document.createElement('script');
+      sj.src = 'https://js.stripe.com/v3/';
+      sj.onload = function () { Stripe(STRIPE_PK).redirectToCheckout({ sessionId: d.sessionId }); };
+      document.head.appendChild(sj);
     } else if (d.url) {
       window.location.href = d.url;
     } else {
@@ -2351,12 +2410,12 @@ function showSuc(type, ref, email) {
     document.getElementById('sucRing').innerHTML='&#10003;';
     document.getElementById('sucRing').className='sring paid';
     document.getElementById('sucTitle').textContent='You are all set!';
-    document.getElementById('sucMsg').innerHTML='Your booking is confirmed. A confirmation email is on its way to <strong>' + (email||'your inbox') + '</strong>.';
+    document.getElementById('sucMsg').innerHTML='Your booking is confirmed. A confirmation email is on its way to <strong>' + esc(email||'your inbox') + '</strong>.';
     var sPlan = getParam('plan'), sDue = getParam('due');
     var balStep = '';
     if (sPlan === 'deposit' && /^\d{4}-\d{2}-\d{2}$/.test(sDue)) {
       var sPaid = parseFloat(getParam('paid')) || 0, sBal = parseFloat(getParam('bal')) || 0;
-      document.getElementById('sucMsg').innerHTML = 'Your deposit of <strong>' + eur(sPaid) + '</strong> is received and your booking is confirmed. A confirmation email is on its way to <strong>' + (email||'your inbox') + '</strong>.';
+      document.getElementById('sucMsg').innerHTML = 'Your deposit of <strong>' + eur(sPaid) + '</strong> is received and your booking is confirmed. A confirmation email is on its way to <strong>' + esc(email||'your inbox') + '</strong>.';
       balStep = '<div class="nxi"><div class="nxn">2</div><div class="nxt"><b>Balance of ' + eur(sBal) + '</b> — due ' + fmtDate(sDue) + '. We will email you a secure payment link that day.</div></div>';
     }
     document.getElementById('sucNext').innerHTML = '<div class="nxlbl">What happens next</div>'
@@ -2368,7 +2427,7 @@ function showSuc(type, ref, email) {
     document.getElementById('sucRing').innerHTML='&#x1F4E8;';
     document.getElementById('sucRing').className='sring sent';
     document.getElementById('sucTitle').textContent='Request received!';
-    document.getElementById('sucMsg').innerHTML='Your spot is being held. Our team will confirm and send a secure payment link within 24 hours to <strong>' + (email||'your email') + '</strong>.';
+    document.getElementById('sucMsg').innerHTML='Your spot is being held. Our team will confirm and send a secure payment link within 24 hours to <strong>' + esc(email||'your email') + '</strong>.';
     document.getElementById('sucNext').innerHTML = '<div class="nxlbl">What happens next</div>'
       + '<div class="nxi"><div class="nxn">1</div><div class="nxt"><b>Watch for a WhatsApp message</b> from our team within 24 hours confirming your spot and sending a secure payment link.</div></div>'
       + '<div class="nxi"><div class="nxn">2</div><div class="nxt"><b>Confirm and pay</b> — The Booking Team will send a secure payment link to hold your spot once you are happy with the proposal.</div></div>'
@@ -2466,33 +2525,71 @@ function genRef() {
   .faq-wa-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;background:#25d366;color:#fff;border-radius:8px;font-size:12px;text-decoration:none;margin-top:6px;font-weight:500}
 </style>
 
-<button id="faqBtn" onclick="toggleFaq()" title="Ask us anything">&#x1F4AC;</button>
+<!-- ═══ FOOTER ═══ -->
+<footer class="sitefoot">
+  <a href="privacy.html">Privacy Notice</a> &middot; <a href="terms.html">Terms &amp; Conditions</a> &middot; <button type="button" onclick="piaOpenCookies()">Cookie settings</button><br>
+  Pico Island Adventures &middot; Port Velho 33, 9950 Madalena, Pico, Azores, Portugal &middot; <a href="mailto:info@pico-island-adventures.com">info@pico-island-adventures.com</a>
+</footer>
 
-<div id="faqWin">
+<!-- ═══ COOKIE CONSENT ═══ -->
+<div class="ck" id="ckBanner" role="region" aria-label="Cookie consent">
+  <div class="ck-box">
+    <h2 id="ckTitle">Cookies</h2>
+    <p>We would like to use Google Ads cookies to measure which of our ads lead to bookings. They stay off unless you accept, and booking works the same either way. <a href="privacy.html#cookies" target="_blank" rel="noopener">Cookie details</a></p>
+    <div class="ck-btns">
+      <button type="button" onclick="piaSetConsent(false)">Reject</button>
+      <button type="button" class="ck-yes" onclick="piaSetConsent(true)">Accept</button>
+    </div>
+  </div>
+</div>
+<script>
+function piaOpenCookies() { document.getElementById('ckBanner').classList.add('on'); }
+function piaSetConsent(granted) {
+  var before = piaGetConsent();
+  try { localStorage.setItem(PIA_CONSENT_KEY, JSON.stringify({ ads: !!granted, at: new Date().toISOString() })); } catch (e) {}
+  document.getElementById('ckBanner').classList.remove('on');
+  if (granted) { piaLoadGtag(); return; }
+  if (before && before.ads === true) {
+    // consent withdrawn: delete the Google cookies already set, then reload without the tag
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (/^(_gcl|_ga|_gid|_gac)/.test(n)) {
+        ['', '.pico-island-adventures.com', location.hostname].forEach(function (d) {
+          document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+        });
+      }
+    });
+    location.reload();
+  }
+}
+(function () { if (!piaGetConsent()) piaOpenCookies(); })();
+</script>
+
+<button id="faqBtn" onclick="toggleFaq()" title="Ask us anything" aria-label="Open the AI chat assistant" aria-controls="faqWin" aria-expanded="false">&#x1F4AC;</button>
+
+<div id="faqWin" role="dialog" aria-label="AI chat assistant">
   <div id="faqHdr">
     <div id="faqHdr-left">
       <div class="faq-avatar">&#x1F40B;</div>
       <div>
         <div class="faq-title">Pico Island Adventures</div>
-        <div class="faq-sub">Ask me anything about our tours</div>
+        <div class="faq-sub">AI assistant &middot; answers can contain mistakes</div>
       </div>
     </div>
-    <button id="faqClose" onclick="toggleFaq()">&times;</button>
+    <button id="faqClose" onclick="toggleFaq()" aria-label="Close the chat">&times;</button>
   </div>
   <div id="faqMsgs"></div>
   <div id="faqInput-wrap">
-    <input type="text" id="faqInput" placeholder="Ask about tours, prices, diving..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendFaq();}">
-    <button id="faqSend" onclick="sendFaq()">&#x27A4;</button>
+    <input type="text" id="faqInput" placeholder="Ask about tours, prices, diving..." aria-label="Your question" maxlength="500" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendFaq();}">
+    <button id="faqSend" onclick="sendFaq()" aria-label="Send">&#x27A4;</button>
   </div>
 </div>
 
 <script>
-var FAQ_PROXY = 'https://n8n.srv1432046.hstgr.cloud/webhook/pia-chat';
+var FAQ_PROXY = 'https://n8n.srv1432046.hstgr.cloud/webhook/pia-chat-v2';
 var FAQ_HISTORY = [];
 var FAQ_OPEN = false;
-var FAQ_KB = 'PICO ISLAND ADVENTURES — AI ASSISTANT KNOWLEDGE BASE\nVersion 3.1 | Last updated December 2026 (2027 season)\n\nABOUT: Pico Island Adventures (Pico Sport) — 33+ years. Frank Wirth. Port Velho 33, Madalena, Pico Island, Azores. Licence Nr. 15/2009.\nContact: +351 292 622 980 | info@pico-island-adventures.com | WhatsApp: +351 292 622 980\nBook: https://booking.pico-island-adventures.com\n\nCANCELLATION: If the guest cancels or cannot take part for personal reasons (late arrival, early departure, flight/ferry problems, illness), the booking is non-refundable. If we cannot operate because of weather or safety, we first try to reschedule during the guest’s stay on Pico; if that is impossible within the recommended minimum stay, the amount paid is refunded (non-refundable payment processing/bank/currency charges may be deducted). Full wording: Weather Conditions, Operational Changes & Cancellation Clause, shown at booking. Travel insurance strongly recommended.\n\nPAYMENT: Bookings made more than 30 days before the activity can pay in full or pay a 20% non-refundable deposit at booking; with the deposit, the balance is due 30 days before the activity and we email a secure payment link that day. Bookings made 30 days or less before the activity are paid in full at booking. Card payment via Stripe. A 4% payment processing fee is added on top of the tour price at checkout (shown as its own line); listed tour prices exclude it.\n\nORCA CAMP NORWAY (run by Wildlife Observations Worldwide): because the orcas have relocated, a new Orca Camp programme is being prepared, and the previous 2027 programmes, departures and prices are no longer offered. The new accommodation is Basecamp Burfjord. Guests can send an enquiry on the Orca Camp page (https://wildlifeobservationsworldwide.com/orca-camp-norway-2027/) and the Booking Team will update them as soon as the new programme is ready. Orca Camp cannot be booked on this booking page.\n\nMINIMUM STAY: Each tour shows a recommended minimum stay on Pico (e.g. 4 nights for day trips) so weather-cancelled trips can be rescheduled.\n\nTOURS:\n\n1. WHALE & DOLPHIN WATCHING — EUR 99/adult, EUR 69/child under 12. 3 excursions EUR 270/190, 6 excursions EUR 470/360, groups of 4 EUR 89 pp, groups of 8 EUR 79 pp. 1 May–15 Oct 2027. Instant booking. Choose a departure point: Madalena (Pico), Lajes (Pico) or Horta (Faial) — same price and duration. Departures 09:00 and 14:00. 17:00 departure and private charters on request only. 98% sighting success. Marine biologist guided. 28 species recorded. Sperm whales year-round. Blue/Fin/Sei whales Feb–Jun. Children welcome, no minimum age. Non-swimmers fine (stay on boat).\n\n2. SNORKELLING — PRINCESS ALICE BANK — EUR 270/person. 10 Jun–30 Sep 2027, weather permitting. Instant booking. No cert required — OWD and non-divers welcome. Full day, starts between 06:00 and 07:00, returns by 16:00–17:00. 100km offshore — cannot depart daily, flexible dates required. Boat: the Princess Alice Express power catamaran, with toilet, snacks and drinks on board. Species: Mobula rays (99% probability, groups 2–50 animals), whale sharks (Aug–Sep), tuna, kingfish, sailfish, marlin, barracuda, manta rays, stingrays, bonito. Light breakfast and simple lunch provided. Wetsuit and snorkel gear provided. Equipment: SMB and acoustic signal required, full diving kit, towel, sunscreen, seasick meds. No alcohol or drugs on board. Children welcome with parental supervision. Evening before: pack equipment at dive centre before 18:00.\n\n3. PRINCESS ALICE BANK DIVING (Base package) — EUR 499/person. 15 Jun–5 Oct only. Instant booking. 2-day package. Starts 06:00–07:00, returns 16:00–17:00. Open Water minimum (OWD sufficient — no AOW required). Mandatory check dive day before PAB. Same boat, timing, species and safety as snorkelling above. Day 1: 2-tank check dives around Pico. Day 2: 2-tank PAB. Returning guests who already did standard dives: EUR 99 deducted. Children from 12 yrs, certified, with parent.\n\n4. SHARK WEEK NO HOTEL — EUR 1,599/person. End of June to end of September 2027 (bookable 27 Jun–30 Sep). Instant booking. 5 diving days, 10 dives: Day 1 diving around Pico (2 check dives, mandatory); Days 2–3 Condor Bank blue shark diving (4 shark dives); Day 4 Princess Alice Bank (2 dives); Day 5 Baixa Rosais and Piedade (2 dives). Extra: 1 hammerhead snorkeling expedition. No whale watching included. Recommended minimum stay 10 nights on Pico.\n\n5. SHARK WEEK WITH HOTEL — From EUR 1,440/person. 15 Jun–5 Oct. Proposal request. Same as above + accommodation arranged by our team.\n\n6. SEASON OF THE GIANTS 2027 — one departure, 1–15 May 2027 (14 nights). Proposal. Price per person sharing a double room / single supplement: Hotel Vila da Madalena EUR 1,890 / +690; Casa No Mar EUR 1,990 / +790; Villa Barca double room EUR 2,150 / +690; Villa Barca mini apartment EUR 2,250 / +790; Vivenda Oliveira Barca EUR 2,150 / +690; Studio Por do Sol (incl. owner’s car) EUR 2,490 / no single; Hotel Caravelhas EUR 2,590 / +920; Solar das Limas EUR 2,690 / no single (rental car +EUR 315 pp); Bela Vista Lajes EUR 2,250 / +690. Includes airport transfers, six whale and dolphin boat trips (from Lajes or Madalena), Whaling and Agricultural Museum in Lajes, land-based whale lookout, Cory’s shearwater nesting sites, highland tour, vineyard walk, day excursion to the north-coast wine villages. English-speaking skippers and guides; local contact via WhatsApp (approx. 8 a.m.–6 p.m.).\n\nNEW 2027 TOURS (instant booking unless noted):\n- PICO SUNSET TRIP — EUR 49. 1 May–15 Oct. Approx. 1.5–2 h aboard catamaran Reefcat from Madalena; meet about 3 h before sunset. Soft drinks and snacks.\n- SAO JORGE EXPLORER (sightseeing & snorkeling) — EUR 199. Full day approx. 7–8 h by power catamaran from Madalena: Ponta dos Rosais, guided snorkeling, about 1 h ashore in Velas. Crew, gear, snacks, water and soft drinks included. Min. stay 4 nights.\n- SHARK WATCHING, NO DIVING REQUIRED — EUR 399 package: Blue Shark Watching at Condor Bank (approx. 4–6 h) + Hammerhead Shark Watching (approx. 3–4 h). Guests stay on the boat. 1 Jun–30 Sep.\n- ILHEUS SNORKELING — EUR 79. Approx. 2–3 h aboard Reefcat from Madalena. Gear, guide, water, fresh fruit. Max 8 snorkelers per guide. 1 Jun–30 Sep.\n- SNORKEL WITH HAMMERHEAD SHARKS — EUR 250. Approx. 3–4 h. Gear, safety briefing, experienced shark guide. Max 8 guests per trip. 1 Jun–30 Sep.\n- SNORKELING ADVENTURE, 3 DAYS AROUND PICO — EUR 449. Day 1 snorkeling intro and guided bay tour; Day 2 Ilheus excursion; Day 3 Princess Alice Bank Mobula snorkeling. 10 Jun–30 Sep 2027. Min. stay 5 nights.\n- PURE SHARK PACKAGE — EUR 1,449. Day 1: 2 shore check dives; 3 days Blue/Mako shark diving (6 shark dives) + 1 Hammerhead Shark Snorkeling Excursion. PAB on request. Min. stay 7 nights.\n- MAKO SHARK SPECIAL, JUNE 2027 — any dates in June 2027. From EUR 1,799 pp: 9 nights guesthouse in Madalena (double room), 1 check-dive day (2 dives), 2 days mako and blue shark diving (2 tanks each), 1 hammerhead snorkelling trip, 1 full day Princess Alice Bank, Pico airport transfers. Upgrades pp: Apartment Por do Sol with rental car +EUR 450, Hotel Caravelas +EUR 450, Apartment Oliveira +EUR 330. Shark Diving Specialty course on request. Proposal.\n- AZOREN SPECIAL 2027, TAUCHSCHULE SAUERLAND (German group trip) — 3–16 Jul 2027, EUR 2,950 pp twin/double, single supplement EUR 880. Proposal.\n\n7. SCUBA DIVING — From EUR 110/2-tank dive. Year-round. Proposal. Land EUR 110 (OW), boat EUR 125 (OW), premium EUR 150 (AOW), offshore EUR 225 (AOW+deep), 10-dive pkg EUR 499 (OW), night dive EUR 75 (OW). Check dive mandatory before advanced sites.\n\nCONDOR BANK SHARK DIVING DETAILS: 22nm from Pico. Protected plateau. Blue sharks main species, Mako possible. Season Jun–Oct. Departs ~08:30, returns 12:00–14:00. High-speed power RIBs, 1.5hr travel. Mandatory: full neoprene suit, hood, gloves. No yellow/white/silver reflecting fins. Stays on current line. Shark briefing evening before. Alternative site Pe de Sousa used as Plan B in bad weather. Water and fruit provided.\n\nCERTS: Whale watching/snorkelling — none. PAB diving — OWD minimum. Scuba boat — OWD. Scuba premium — AOW. Shark/offshore — AOW recommended. All diving: check dive mandatory before advanced sites.\n\nSEASONS 2027: Whale watching 1 May–15 Oct. Princess Alice Bank (diving and snorkeling) 15 Jun–5 Oct. Shark watching, hammerhead snorkeling, Ilheus 1 Jun–30 Sep. Sunset trip 1 May–15 Oct. Season of the Giants 1–15 May 2027. Scuba year-round. Sperm whales year-round. Blue/Fin/Sei Feb–Jun.\n\nPAB NOTE: ~100km offshore, runs ~twice/week. Final time confirmed 48–12hrs before. Must reconfirm after arriving on Pico.\n\nBOATS: Princess Alice Express: 12 m offshore power catamaran built in Portugal by the British offshore specialist Cheetah Marine; 12 m x 5.50 m; two Honda BF350 V8 outboards, 700 hp in total. Main boat for all Princess Alice Bank expeditions. Vanguard TX-10 RIB: brand-new 10 m Vanguard Power RIB (2026) with a Honda BF350 V8 (350 hp). Operational reserve if the power catamaran has technical problems; available for private charters and special requests, including private PAB expeditions; also used for shark dives at Condor Bank. Reefcat: catamaran based in Madalena harbour in summer, used for the Ilheus snorkeling trip, the Sao Jorge trip and the Sunset trip (water and fresh fruit on snorkeling trips; soft drinks and snacks on the Sunset trip). All boats carry full offshore navigation, communication and safety equipment, and our skippers hold the Portuguese nautical qualifications for offshore trips to Princess Alice Bank.\n\nSAFETY: Fully licensed, annual inspections. Satellite comms, VHF, life rafts, life jackets. O2 rescue sets on board. Staff trained marine first aid. Portuguese man-of-war jellyfish risk in some seasons.\n\nGETTING HERE: Pico Airport (PIX) 8km from base. Ferry Faial/Horta to Madalena 30min — base opposite terminal. Car rental: www.pico-rentacar.com\n\nMEETING POINT: Port Velho 33, Madalena. 15 mins before departure. Our team WhatsApps 48–12hrs before with exact time. PAB/Shark trips: meet dive centre evening before to pack gear.\n\nWHAT TO BRING ALL TRIPS: Warm layer, waterproof jacket, reef-safe sunscreen, sunglasses, seasick meds, towel, camera/GoPro, personal snacks. DIVERS ADD: C-card mandatory, logbook, full wetsuit, SMB, acoustic signal.\n\nFAQs:\n- Children? Whale watching: no minimum, under 12 = EUR 69. Snorkelling: yes with parent. Diving/sharks: 12+ certified with parent.\n- Mobula guarantee? No but 99% probability in season.\n- Non-swimmers OK? Yes for whale watching (stay on boat).\n- Non-diving partners? Can join land dive days (cafes nearby).\n- Climb Pico mountain? Do it before diving (altitude/decompression risk).\n- German spoken? Yes — Frank is German, full German support on all tours.\n- Santa Maria? Yes — combined itineraries available.\n- Book how far ahead? Day trips: few days. Multi-day: weeks/months.\n- Alcohol on board? Strictly forbidden on all boats.\n- Seasick? Bring own medication.\n- Weather cancels? We first reschedule during your stay; if impossible within the recommended minimum stay, the amount paid is refunded (processing/bank charges may be deducted).\n\nESCALATION: WhatsApp +351 292 622 980 | info@pico-island-adventures.com | 08:00–20:00 Azores Time (UTC-1)\n';
-
-var FAQ_SYSTEM = 'You are the friendly AI assistant for Pico Island Adventures, a marine tour company on Pico Island in the Azores, Portugal. You answer questions warmly and knowledgeably, like a trusted local expert. You only answer questions using the information in the knowledge base below. If you cannot answer from the knowledge base, say so honestly and direct the guest to WhatsApp +351 292 622 980. Never invent prices, dates, or policies. Always encourage booking when appropriate — the goal is to convert interest into a confirmed booking. Respond in the same language the guest writes in — English or German. Keep responses concise and friendly, under 120 words where possible.\n\nKNOWLEDGE BASE:\n' + FAQ_KB;
+// The assistant's instructions and knowledge base live in chat-kb.txt (read by n8n on the server).
 
 var FAQ_SUGGESTIONS = [
   'What whales can I see?',
@@ -2509,12 +2606,12 @@ function toggleFaq() {
   var btn = document.getElementById('faqBtn');
   if (FAQ_OPEN) {
     win.classList.add('on');
-    btn.innerHTML = '&#x2715;';
+    btn.innerHTML = '&#x2715;'; btn.setAttribute('aria-expanded', 'true');
     if (FAQ_HISTORY.length === 0) initFaq();
     setTimeout(function(){ document.getElementById('faqInput').focus(); }, 300);
   } else {
     win.classList.remove('on');
-    btn.innerHTML = '&#x1F4AC;';
+    btn.innerHTML = '&#x1F4AC;'; btn.setAttribute('aria-expanded', 'false');
   }
 }
 
@@ -2522,7 +2619,7 @@ function initFaq() {
   var msgs = document.getElementById('faqMsgs');
   var welcome = document.createElement('div');
   welcome.className = 'faq-msg bot';
-  welcome.innerHTML = 'Welcome to Pico Island Adventures! &#x1F30A;<br><br>I can answer questions about our whale watching, diving, snorkelling and expedition packages. What would you like to know?';
+  welcome.innerHTML = 'Welcome to Pico Island Adventures! &#x1F30A;<br><br>I am an <strong>AI assistant</strong>. I can answer questions about our whale watching, diving, snorkelling and expedition packages, but I can make mistakes, so please check important details with the Booking Team before you travel.<br><br><small>Please do not share payment card or other sensitive details here. Your messages are processed by our AI provider to answer you. <a href="privacy.html#chat" target="_blank" rel="noopener" style="color:var(--tb)">Privacy Notice</a></small>';
   msgs.appendChild(welcome);
 
   var sugs = document.createElement('div');
@@ -2541,7 +2638,7 @@ function addMsg(text, role) {
   var msgs = document.getElementById('faqMsgs');
   var el = document.createElement('div');
   el.className = 'faq-msg ' + role;
-  el.innerHTML = text.replace(/\n/g, '<br>');
+  el.innerHTML = esc(text).replace(/\n/g, '<br>');
   msgs.appendChild(el);
   msgs.scrollTop = msgs.scrollHeight;
   return el;
@@ -2561,16 +2658,25 @@ async function sendFaq() {
   var typing = addMsg('Thinking...', 'bot typing');
 
   try {
-    var response = await fetch(FAQ_PROXY, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 300,
-        system: FAQ_SYSTEM,
-        messages: FAQ_HISTORY
-      })
-    });
+    var response = null;
+    try {
+      response = await fetch(FAQ_PROXY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: FAQ_HISTORY.slice(-10) })
+      });
+    } catch (e1) { response = null; }
+    // TRANSITION ONLY (23 Dec 2026): until the secured "PIA — Chat Assistant v2" workflow is active in n8n,
+    // its webhook is missing (404 or blocked request), so fall back to the old pia-chat workflow.
+    // Remove this block once v2 is live and the old workflow is switched off.
+    if (!response || response.status === 404) {
+      var kb = await (await fetch('chat-kb.txt', { cache: 'no-cache' })).text();
+      response = await fetch('https://n8n.srv1432046.hstgr.cloud/webhook/pia-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: 300, system: kb, messages: FAQ_HISTORY.slice(-10) })
+      });
+    }
 
     var data = await response.json();
     var payload = Array.isArray(data) ? data[0] : data;
@@ -2579,7 +2685,7 @@ async function sendFaq() {
     FAQ_HISTORY.push({ role: 'assistant', content: reply });
 
     typing.className = 'faq-msg bot';
-    typing.innerHTML = reply.replace(/\n/g, '<br>');
+    typing.innerHTML = esc(reply).replace(/\n/g, '<br>');
 
     // Add WhatsApp button if reply mentions contacting us
     if (reply.toLowerCase().indexOf('whatsapp') > -1 || reply.toLowerCase().indexOf('contact') > -1) {

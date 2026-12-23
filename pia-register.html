@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://n8n.srv1432046.hstgr.cloud https://fnzgpdhhybpkhfyanqtj.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Trade Partner Registration — Pico Island Adventures</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <style>
     :root{--navy:#0a1628;--nmid:#12253f;--teal:#0891b2;--tb:#06b6d4;--cream:#f8f5ef;--muted:#94b4cc;--ok:#10b981;--red:#ef4444;--bdr:rgba(255,255,255,0.10);--card:rgba(255,255,255,0.05)}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -60,6 +62,7 @@
     .benefit-icon{font-size:22px;margin-bottom:6px}
     .benefit-title{font-size:13px;font-weight:500;color:var(--cream);margin-bottom:3px}
     .benefit-desc{font-size:11px;font-weight:300;color:var(--muted);line-height:1.5}
+    :focus-visible{outline:2px solid #fbbf24 !important;outline-offset:2px}
   </style>
 </head>
 <body>
@@ -186,6 +189,7 @@
       <textarea class="fi" id="notes" placeholder="Tell us a bit about your business and how you plan to work with Pico Island Adventures..."></textarea>
     </div>
 
+    <p style="font-size:12px;line-height:1.6;color:var(--muted);font-weight:300;margin:0 0 16px">We use these details to review your application and, if approved, to manage your trade account and send you your access code. <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--tb)">Privacy Notice</a></p>
     <button class="btn-submit" id="btnSubmit" onclick="submitReg()">
       <span id="btnLbl">Submit Application</span>
       <div class="spin" id="btnSpin"></div>
@@ -204,6 +208,7 @@ var N8N = 'https://n8n.srv1432046.hstgr.cloud/webhook/pia-booking';
 var SUPABASE_URL = 'https://fnzgpdhhybpkhfyanqtj.supabase.co';
 var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZuemdwZGhoeWJwa2hmeWFucXRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyODI1ODYsImV4cCI6MjA4ODg1ODU4Nn0._2ouYZglVPMDGbNNCftcMuebQ9-WqEUlnZ9a9YTNDyo';
 
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 async function submitReg() {
   var compName    = document.getElementById('compName').value.trim();
   var vatNum      = document.getElementById('vatNum').value.trim();
@@ -287,7 +292,7 @@ async function submitReg() {
     });
 
     note.className = 'notice ok';
-    note.innerHTML = '<strong>Application received!</strong><br>Thank you ' + contactName + '. We will review your application and send your trade access code to <strong>' + email + '</strong> within 24 hours.';
+    note.innerHTML = '<strong>Application received!</strong><br>Thank you ' + esc(contactName) + '. We will review your application and send your trade access code to <strong>' + esc(email) + '</strong> within 24 hours.';
     lbl.textContent = 'Application Submitted';
     spin.classList.remove('on');
 

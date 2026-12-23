@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rate Your Trip — Pico Island Adventures</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://n8n.srv1432046.hstgr.cloud; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>
   :root {
     --navy:    #0a1628;
@@ -53,6 +55,12 @@
   .hidden{display:none;}
   .thanks-icon{font-size:40px;margin-bottom:18px;}
   footer{margin-top:44px;font-size:12px;color:var(--muted);}
+  .star{background:none;border:0;padding:0 2px;font-family:inherit;}
+  .star:not(.active){color:rgba(255,255,255,0.45);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .pnote{font-size:12px;opacity:.8;margin-top:10px;}
+  .pnote a, footer a{color:inherit;text-decoration:underline;}
+  :focus-visible{outline:3px solid #fbbf24;outline-offset:2px;}
 </style>
 </head>
 <body>
@@ -64,14 +72,14 @@
     <div class="brand">Pico Island Adventures</div>
     <h1>How was your trip?</h1>
     <p class="sub">We'd love to know how it went. Tap a star to rate your experience.</p>
-    <div class="stars" id="starRow">
-      <span class="star" data-v="1">&#9733;</span>
-      <span class="star" data-v="2">&#9733;</span>
-      <span class="star" data-v="3">&#9733;</span>
-      <span class="star" data-v="4">&#9733;</span>
-      <span class="star" data-v="5">&#9733;</span>
+    <div class="stars" id="starRow" role="group" aria-label="Rate your trip from 1 to 5 stars">
+      <button type="button" class="star" data-v="1" aria-label="1 star">&#9733;</button>
+      <button type="button" class="star" data-v="2" aria-label="2 stars">&#9733;</button>
+      <button type="button" class="star" data-v="3" aria-label="3 stars">&#9733;</button>
+      <button type="button" class="star" data-v="4" aria-label="4 stars">&#9733;</button>
+      <button type="button" class="star" data-v="5" aria-label="5 stars">&#9733;</button>
     </div>
-    <div class="star-label" id="starLabel">&nbsp;</div>
+    <div class="star-label" id="starLabel" aria-live="polite">&nbsp;</div>
   </div>
 
   <!-- STEP 2a: low rating feedback -->
@@ -79,7 +87,9 @@
     <div class="brand">Pico Island Adventures</div>
     <h1>Thanks for letting us know</h1>
     <p class="sub">We're sorry it wasn't a great experience. Could you tell us a bit more? Our team reads every message personally.</p>
-    <textarea id="feedbackText" placeholder="What happened?"></textarea>
+    <label for="feedbackText" class="sr-only">Your feedback</label>
+    <textarea id="feedbackText" placeholder="What happened?" maxlength="3000"></textarea>
+    <p class="pnote">We use your feedback only to look into what happened and improve our trips. <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a></p>
     <button class="btn btn-primary" onclick="submitFeedback()">Send feedback</button>
   </div>
 
@@ -99,7 +109,7 @@
     <p class="sub" id="doneSub">We really appreciate you taking the time.</p>
   </div>
 
-  <footer>Pico Island Adventures &middot; Madalena, Pico Island, Azores</footer>
+  <footer>Pico Island Adventures &middot; Madalena, Pico Island, Azores &middot; <a href="privacy.html">Privacy Notice</a></footer>
 </div>
 
 <script>
@@ -107,7 +117,7 @@
   var GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJAwD0c7ONRwsR-iyvl4ZiYfE';
 
   var params = new URLSearchParams(window.location.search);
-  var bookingRef = params.get('ref') || '';
+  var bookingRef = (params.get('ref') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
   var chosenRating = 0;
 
   document.getElementById('googleLink').href = GOOGLE_REVIEW_URL;
