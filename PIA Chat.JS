@@ -2,7 +2,7 @@
   // ── CONFIG ─────────────────────────────────────────────────
   var PROXY_URL = 'https://n8n.srv1432046.hstgr.cloud/webhook/pia-chat';
   var BOOKING_URL = 'https://booking.pico-island-adventures.com';
-  var WA_NUMBER = '351292622980';
+  var WA_NUMBER = '491719565535';
 
   var FAQ_KB = `PICO ISLAND ADVENTURES — AI ASSISTANT KNOWLEDGE BASE
 Version 2.0 | Last updated March 2026
@@ -240,10 +240,10 @@ ESCALATION: WhatsApp +351 292 622 980 | info@pico-island-adventures.com | 08:00�
 
       if (lower.indexOf('whatsapp') > -1 || lower.indexOf('contact') > -1 || lower.indexOf('frank') > -1) {
         var wa = document.createElement('a');
-        wa.href = 'mailto:info@pico-island-adventures.com';
+        wa.href = 'https://wa.me/' + WA_NUMBER;
         wa.target = '_blank';
         wa.className = 'pia-wa-btn';
-        wa.innerHTML = '&#x2709; Email the Booking Team';
+        wa.innerHTML = '&#x1F4F1; Chat with us on WhatsApp';
         btnRow.appendChild(wa);
         hasBtn = true;
       }
@@ -265,7 +265,7 @@ ESCALATION: WhatsApp +351 292 622 980 | info@pico-island-adventures.com | 08:00�
 
     } catch(e) {
       typing.className = 'pia-msg bot';
-      typing.innerHTML = 'Something went wrong. Please email <a href="mailto:info@pico-island-adventures.com" style="color:#06b6d4">info@pico-island-adventures.com</a>.';
+      typing.innerHTML = 'Something went wrong. Please <a href="https://wa.me/' + WA_NUMBER + '" style="color:#06b6d4" target="_blank">contact us on WhatsApp</a>.';
     }
 
     send.disabled = false;
