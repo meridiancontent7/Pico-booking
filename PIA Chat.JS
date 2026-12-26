@@ -240,10 +240,10 @@ ESCALATION: WhatsApp +351 292 622 980 | info@pico-island-adventures.com | 08:00â
 
       if (lower.indexOf('whatsapp') > -1 || lower.indexOf('contact') > -1 || lower.indexOf('frank') > -1) {
         var wa = document.createElement('a');
-        wa.href = 'https://wa.me/' + WA_NUMBER;
+        wa.href = 'mailto:info@pico-island-adventures.com';
         wa.target = '_blank';
         wa.className = 'pia-wa-btn';
-        wa.innerHTML = '&#x1F4F1; WhatsApp Frank';
+        wa.innerHTML = '&#x2709; Email the Booking Team';
         btnRow.appendChild(wa);
         hasBtn = true;
       }
@@ -265,7 +265,7 @@ ESCALATION: WhatsApp +351 292 622 980 | info@pico-island-adventures.com | 08:00â
 
     } catch(e) {
       typing.className = 'pia-msg bot';
-      typing.innerHTML = 'Something went wrong. Please <a href="https://wa.me/' + WA_NUMBER + '" style="color:#06b6d4" target="_blank">contact us on WhatsApp</a>.';
+      typing.innerHTML = 'Something went wrong. Please email <a href="mailto:info@pico-island-adventures.com" style="color:#06b6d4">info@pico-island-adventures.com</a>.';
     }
 
     send.disabled = false;

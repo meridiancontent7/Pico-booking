@@ -679,7 +679,7 @@
           <span class="tdesc">Afternoon</span>
         </button>
       </div>
-      <p class="fhint">17:00 departure and private charters: on request. <a href="https://wa.me/351292622980" style="color:var(--tb)">WhatsApp us</a>.</p>
+      <p class="fhint">17:00 departure and private charters: on request. Email <a href="mailto:info@pico-island-adventures.com" style="color:var(--tb)">info@pico-island-adventures.com</a> or call <a href="tel:+351292622980" style="color:var(--tb)">+351 292 622 980</a>.</p>
     </div>
 
     <div class="bst" style="margin-top:20px">
@@ -1021,7 +1021,7 @@
       <p style="font-size:12px;color:var(--muted);margin:8px 0 0;">Complete payment to confirm your booking</p>
     </div>
     <div class="nx" id="sucNext"></div>
-    <p style="font-size:13px;color:var(--muted);font-weight:300">Questions? WhatsApp: <a href="https://wa.me/351292622980" style="color:var(--tb)">+351 292 622 980</a></p>
+    <p style="font-size:13px;color:var(--muted);font-weight:300">Questions? Email <a href="mailto:info@pico-island-adventures.com" style="color:var(--tb)">info@pico-island-adventures.com</a> or call <a href="tel:+351292622980" style="color:var(--tb)">+351 292 622 980</a></p>
   </div>
 </div>
 
@@ -1905,7 +1905,7 @@ function adj(t, d) {
   var pp = P[S.pid], hint = document.getElementById('paxHint');
   if (hint) hint.textContent = '';
   if (pp && pp.maxPax && d > 0 && (S.adults + S.children) >= pp.maxPax) {
-    if (hint) hint.textContent = 'This trip takes at most ' + pp.maxPax + ' guests. For a larger group, please contact us on WhatsApp.';
+    if (hint) hint.textContent = 'This trip takes at most ' + pp.maxPax + ' guests. For a larger group, please email info@pico-island-adventures.com.';
     return;
   }
   if (t==='a') {
@@ -2320,7 +2320,7 @@ ga_client_id:getGA4ClientId(),
         failureReason: (err && err.message) ? err.message : 'Unknown error during Stripe session creation'
       })
     }).catch(function(){ /* fail silently — don't block the alert */ });
-    alert('Something went wrong. Please try again or WhatsApp us: +351 292 622 980');
+    alert('Sorry, your booking could not be completed. Please try again, or email info@pico-island-adventures.com or call +351 292 622 980.');
   });
 }
 
@@ -2361,7 +2361,7 @@ function doEnq() {
   })
   .catch(function(){
     btn.disabled=false; lbl.textContent='Reserve My Spot'; spn.classList.remove('on');
-    alert('Something went wrong. Please try again or WhatsApp us: +351 292 622 980');
+    alert('Sorry, your booking could not be completed. Please try again, or email info@pico-island-adventures.com or call +351 292 622 980.');
   });
 }
 
@@ -2449,7 +2449,7 @@ function showSuc(type, ref, email) {
 function startBalancePayment(ref) {
   showSuc('payBalance', ref, '');
   var msg = document.getElementById('sucMsg');
-  var help = ' Questions? WhatsApp us on <a href="https://wa.me/351292622980" style="color:var(--tb)">+351 292 622 980</a>.';
+  var help = ' Questions? Email <a href=\"mailto:info@pico-island-adventures.com\" style=\"color:var(--tb)\">info@pico-island-adventures.com</a> or call <a href=\"tel:+351292622980\" style=\"color:var(--tb)\">+351 292 622 980</a>.';
   if (!/^PIA-[A-Z0-9-]{4,12}$/.test(ref)) { msg.innerHTML = 'This payment link is not valid.' + help; return; }
   fetch(N8N_BALANCE, {
     method:'POST', headers:{'Content-Type':'application/json'},
@@ -2688,20 +2688,20 @@ async function sendFaq() {
 
     var data = await response.json();
     var payload = Array.isArray(data) ? data[0] : data;
-    var reply = (payload && payload.content && payload.content[0]) ? payload.content[0].text : 'I could not get a response. Please try again or contact us on WhatsApp.';
+    var reply = (payload && payload.content && payload.content[0]) ? payload.content[0].text : 'I could not get a response. Please try again, or email info@pico-island-adventures.com.';
 
     FAQ_HISTORY.push({ role: 'assistant', content: reply });
 
     typing.className = 'faq-msg bot';
     typing.innerHTML = esc(reply).replace(/\n/g, '<br>');
 
-    // Add WhatsApp button if reply mentions contacting us
-    if (reply.toLowerCase().indexOf('whatsapp') > -1 || reply.toLowerCase().indexOf('contact') > -1) {
+    // Add a contact button if the reply mentions contacting us
+    if (reply.toLowerCase().indexOf('contact') > -1 || reply.toLowerCase().indexOf('email') > -1) {
       var wa = document.createElement('a');
-      wa.href = 'https://wa.me/351292622980';
+      wa.href = 'mailto:info@pico-island-adventures.com';
       wa.target = '_blank';
       wa.className = 'faq-wa-btn';
-      wa.innerHTML = '&#x1F4F1; Chat with us on WhatsApp';
+      wa.innerHTML = '&#x2709; Email the Booking Team';
       typing.appendChild(wa);
     }
 
@@ -2710,7 +2710,7 @@ async function sendFaq() {
 
   } catch(e) {
     typing.className = 'faq-msg bot';
-    typing.innerHTML = 'Something went wrong. Please try again or <a href="https://wa.me/351292622980" style="color:var(--tb)">contact us on WhatsApp</a>.';
+    typing.innerHTML = 'Something went wrong. Please try again or email <a href="mailto:info@pico-island-adventures.com" style="color:var(--tb)">info@pico-island-adventures.com</a>.';
   }
 
   send.disabled = false;
